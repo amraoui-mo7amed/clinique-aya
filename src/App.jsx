@@ -18,6 +18,7 @@ import {
   CheckCircle2,
   Sparkles as SparkleIcon,
 } from 'lucide-react';
+import InteractiveTool from './components/InteractiveTool';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -433,6 +434,14 @@ export default function App() {
           </div>
         </div>
       </section>
+
+      {/* Interactive Patient Router */}
+      <InteractiveTool
+        onBook={(dept) => {
+          setSelectedService(dept);
+          setModalOpen(true);
+        }}
+      />
 
       {/* Contact & Location */}
       <section id="contact" className="py-24 px-6">
