@@ -18,7 +18,6 @@ import {
   CheckCircle2,
   Sparkles as SparkleIcon,
 } from 'lucide-react';
-import Scene3D from './components/Scene3D';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -263,12 +262,53 @@ export default function App() {
             </div>
           </div>
 
-          <div className="lg:col-span-5 h-[420px] sm:h-[520px] lg:h-[580px] relative">
-            <Scene3D scrollProgress={scrollProgress} />
-            <div className="pointer-events-none absolute bottom-4 right-4 bg-white/80 backdrop-blur-md border border-[#0B2E26]/10 rounded-2xl px-4 py-3 text-xs">
-              <div className="uppercase tracking-[0.18em] text-[#5C6F68]">Disponibilité</div>
-              <div className="font-display text-lg font-semibold text-[#0B2E26]">24h/24 · 7j/7</div>
-            </div>
+          <div className="lg:col-span-5 relative hero-reveal">
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, delay: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              className="rounded-[2.25rem] bg-[#0B2E26] text-[#F7F5F0] p-8 sm:p-10 shadow-2xl shadow-[#0B2E26]/15 border border-[#0B2E26]/10 relative overflow-hidden"
+            >
+              <div className="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-[#D95D39]/20 blur-3xl pointer-events-none" />
+              <div className="flex items-center justify-between border-b border-white/10 pb-6">
+                <div>
+                  <span className="text-[11px] uppercase tracking-[0.22em] text-[#D95D39] font-semibold">
+                    Permanence Médicale
+                  </span>
+                  <div className="font-display text-3xl mt-1">24h/24 · 7j/7</div>
+                </div>
+                <span className="w-12 h-12 rounded-2xl bg-[#D95D39] text-white flex items-center justify-center">
+                  <Activity className="w-6 h-6" />
+                </span>
+              </div>
+
+              <div className="mt-6 space-y-3">
+                {[
+                  'Urgences Médico-Chirurgicales',
+                  'Maternité & Gynécologie',
+                  'Pédiatrie & Néonatologie',
+                  'Laboratoire & Imagerie sur place',
+                ].map((item, idx) => (
+                  <motion.div
+                    key={item}
+                    initial={{ opacity: 0, x: -12 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.85 + idx * 0.08 }}
+                    className="flex items-center justify-between rounded-2xl bg-white/5 px-4 py-3 text-sm border border-white/10"
+                  >
+                    <span>{item}</span>
+                    <span className="w-2 h-2 rounded-full bg-[#D95D39]" />
+                  </motion.div>
+                ))}
+              </div>
+
+              <div className="mt-8 pt-6 border-t border-white/10 flex items-center justify-between text-xs text-[#F7F5F0]/70">
+                <span>Cité Sorécal, Zonka, Birkhadem</span>
+                <a href="tel:+213662131132" className="text-white font-semibold hover:text-[#D95D39] transition-colors">
+                  0662 13 11 32 →
+                </a>
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
