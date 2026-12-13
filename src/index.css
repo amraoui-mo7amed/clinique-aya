@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f7f5f0;
+  --fg: #0b2e26;
+  --accent: #d95d39;
+  --muted: #5c6f68;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: 'Fraunces', serif;
+}
+
+::selection {
+  background: #0b2e26;
+  color: #f7f5f0;
+}
+
+.noise-overlay {
+  background-image: radial-gradient(rgba(11, 46, 38, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
